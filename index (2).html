@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLOUT OS| Creator Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #000; color: #fff; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+        .hidden { display: none; }
+        .neon-border { box-shadow: 0 0 15px rgba(34, 211, 238, 0.2); border: 1px solid rgba(34, 211, 238, 0.5); }
+        input { background: rgba(0,0,0,0.5) !important; border: 1px solid rgba(255,255,255,0.1) !important; color: white !important; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- LOGIN SCREEN -->
+    <section id="login-page" class="flex flex-col items-center justify-center min-h-screen p-6">
+        <div class="glass p-8 rounded-[2rem] w-full max-w-md text-center shadow-2xl border-t border-cyan-500/30">
+            <h1 class="text-4xl font-extrabold tracking-tighter text-cyan-400 mb-2">CLOUT OS</h1>
+            <p class="text-gray-500 text-sm mb-8">Client Management Portal</p>
+            <div class="space-y-4">
+                <input type="text" id="user" placeholder="Client Username" class="w-full p-4 rounded-2xl outline-none focus:border-cyan-500">
+                <input type="password" id="pass" placeholder="Password" class="w-full p-4 rounded-2xl outline-none focus:border-cyan-500">
+                <button onclick="login()" class="w-full bg-cyan-500 py-4 rounded-2xl font-bold text-black hover:bg-cyan-400 transition transform active:scale-95 uppercase tracking-widest">Login to Portfolio</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section id="main-page" class="hidden p-6 max-w-6xl mx-auto">
+        <nav class="flex justify-between items-center mb-8 glass p-5 rounded-3xl">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-cyan-400 uppercase tracking-tighter">CLOUT OS</span>
+            </div>
+            <div class="flex gap-6 text-xs font-bold uppercase tracking-widest">
+                <button onclick="showPage('deposit-page')" class="text-cyan-400">Services</button>
+                <button onclick="showPage('withdraw-page')" class="text-rose-400">Withdraw</button>
+                <button onclick="logout()" class="text-gray-500">Logout</button>
+            </div>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass p-8 rounded-[2.5rem] text-center border-b-4 border-cyan-500">
+                <p class="text-gray-500 text-xs uppercase mb-1">Project Revenue</p>
+                <h2 id="balance-display" class="text-5xl font-black text-white">$0</h2>
+            </div>
+            <div class="lg:col-span-2 glass p-8 rounded-[2.5rem] flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold">New Project</h3>
+                    <p class="text-gray-500 text-sm italic">Click to simulate project billing</p>
+                </div>
+                <button onclick="earn(500)" class="bg-cyan-500 text-black px-8 py-4 rounded-2xl font-black hover:scale-105 transition">BILL $500</button>
+            </div>
+        </div>
+
+        <!-- WHATSAPP CUSTOMER CARE (HIRING BUTTON) -->
+        <div class="mt-12 flex flex-col items-center gap-4">
+            <p class="text-gray-400 text-sm font-medium">Ready to start a project?</p>
+            <!-- REPLACING YOUR_NUMBER_HERE with your phone number like 2348012345678 -->
+            <a href="https://wa.me/+2349166198230?text=hey%20VO%20SOLUTIONS%20i%20saw%20your%20portfolio%20and%20i%20will%20like%20to%20hire%20you" 
+               target="_blank" 
+               class="flex items-center gap-3 bg-green-600 hover:bg-green-500 px-8 py-4 rounded-full transition shadow-lg shadow-green-900/20">
+                <span class="font-bold uppercase text-sm tracking-widest text-white">Hire VO SOLUTIONS</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326z"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- DEPOSIT/SERVICES SCREEN -->
+    <section id="deposit-page" class="hidden p-6 max-w-xl mx-auto">
+        <button onclick="showPage('main-page')" class="mb-6 text-gray-500">← BACK</button>
+        <div class="glass p-10 rounded-[2.5rem] neon-border text-center">
+            <h2 class="text-2xl font-black mb-6">Service Deposit</h2>
+            <div class="space-y-4">
+                <input type="number" id="dep-amt" placeholder="Enter Deposit Amount ($)" class="w-full p-4 rounded-2xl outline-none">
+                <button onclick="processTx('deposit')" class="w-full bg-cyan-500 py-4 rounded-2xl font-black text-black uppercase">Secure Payment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- WITHDRAWAL SCREEN -->
+    <section id="withdraw-page" class="hidden p-6 max-w-xl mx-auto">
+        <button onclick="showPage('main-page')" class="mb-6 text-gray-500">← BACK</button>
+        <div class="glass p-10 rounded-[2.5rem] border border-rose-500/30">
+            <h2 class="text-2xl font-black mb-6 text-rose-500 text-center">Project Payout</h2>
+            <div class="space-y-4">
+                <input type="number" id="with-amt" placeholder="Withdrawal Amount ($)" class="w-full p-4 rounded-2xl outline-none">
+                <button onclick="processTx('withdraw')" class="w-full bg-rose-500 py-4 rounded-2xl font-black text-white hover:bg-rose-600 transition uppercase">Request Funds</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="notify" class="hidden fixed bottom-10 left-1/2 -translate-x-1/2 p-4 rounded-2xl glass border-cyan-500/50 text-sm font-bold animate-bounce z-50">
+        Processing...
+    </div>
+
+    <script>
+        let balance = 0;
+
+        function showPage(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            updateUI();
+        }
+
+        function login() {
+            if(document.getElementById('user').value) showPage('main-page');
+            else alert("Please enter client ID");
+        }
+
+        function logout() { showPage('login-page'); }
+
+        function earn(amt) { balance += amt; updateUI(); }
+
+        function processTx(type) {
+            const depAmt = document.getElementById('dep-amt');
+            const withAmt = document.getElementById('with-amt');
+            const note = document.getElementById('notify');
+            let amount = type === 'deposit' ? parseFloat(depAmt.value) : parseFloat(withAmt.value);
+
+            if (isNaN(amount) || amount <= 0) return alert("Invalid amount");
+            if (type === 'withdraw' && amount > balance) return alert("Insufficient project funds!");
+
+            note.classList.remove('hidden');
+            note.innerText = "AUTHENTICATING...";
+
+            setTimeout(() => {
+                if(type === 'deposit') { balance += amount; depAmt.value = ""; }
+                else { balance -= amount; withAmt.value = ""; }
+                updateUI();
+                note.innerText = "SUCCESS";
+                setTimeout(() => { note.classList.add('hidden'); showPage('main-page'); }, 1000);
+            }, 1000);
+        }
+
+        function updateUI() {
+            const formatted = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(balance);
+            document.getElementById('balance-display').innerText = formatted;
+        }
+    </script>
+</body>
+</html>
